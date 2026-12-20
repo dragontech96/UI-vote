@@ -12,7 +12,33 @@
 <body data-tc-proto="screener">
   <header class="hk-top">
     <h1>Tao Coalesco</h1>
-    <nav class="hk-switch" aria-label="Views"><a href="./index.html" aria-current="page">Set B 原型 Prototypes</a><a href="../samples/index.html">Set A 範例 Samples</a></nav>
+    <nav class="hk-switch" aria-label="Views"><a href="./index.html" aria-current="page">Set B 原型 Prototypes</a><a href="../samples/index.html">Set A 範例 Samples</a></nav><form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-style="b" data-ui-page="screener">
+  <input type="hidden" name="from" value="b:screener">
+  <label class="ui-switch-l" for="ui-style">風格<span class="ui-switch-en"> Style</span></label>
+  <select class="ui-switch-s" id="ui-style" name="style" autocomplete="off">
+    <option value="a">A 風格 Style A</option>
+    <option value="b" selected>B 原版 Style B</option>
+    <option value="hb">混合 B Hybrid B</option>
+  </select>
+  <label class="ui-switch-l" for="ui-page">頁面<span class="ui-switch-en"> Page</span></label>
+  <select class="ui-switch-p" id="ui-page" name="page" autocomplete="off">
+    <optgroup label="B 原版 Style B">
+      <option value="index">索引 Index</option>
+      <option value="short-selling">大市沽空 Short selling</option>
+      <option value="monitor">監察 Monitor</option>
+      <option value="screener" selected>篩選 Screener</option>
+      <option value="chart">圖表 Chart</option>
+      <option value="palette">命令 Palette</option>
+      <option value="layouts">版面 Layouts</option>
+    </optgroup>
+    <optgroup label="評估 Report &amp; Compare">
+      <option value="@report">報告 Report</option>
+      <option value="@compare-hb">三方對照 Compare (3-way)</option>
+      <option value="@compare-b">A/B 對照 Compare (A/B)</option>
+    </optgroup>
+  </select>
+  <button class="ui-switch-go" type="submit">Go</button>
+</form>
     <span class="hk-tz">All times UTC</span>
   </header>
   <main id="hk-view"><div class="hk-view-box"><div class="hkx hkx-view">

@@ -17,12 +17,30 @@
     <tc-top-bar data-area="topbar">
       <a class="sp-brand" href="./index.html" title="All samples">Tao Coalesco</a>
       <span class="sp-sep" aria-hidden="true"></span>
-      <form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-current="a">
-  <label class="ui-switch-l" for="ui-switch">UI</label>
-  <select class="ui-switch-s" id="ui-switch" name="to" autocomplete="off">
-    <option value="samples/layouts.html" data-ui="a" selected>A 風格 Style A</option>
-    <option value="hybrid-b/index.html" data-ui="hb">混合 B Hybrid B-core</option>
-    <option value="report/index.html" data-ui="report">報告 Report</option>
+      <form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-style="a" data-ui-page="layouts">
+  <input type="hidden" name="from" value="a:layouts">
+  <label class="ui-switch-l" for="ui-style">風格<span class="ui-switch-en"> Style</span></label>
+  <select class="ui-switch-s" id="ui-style" name="style" autocomplete="off">
+    <option value="a" selected>A 風格 Style A</option>
+    <option value="b">B 原版 Style B</option>
+    <option value="hb">混合 B Hybrid B</option>
+  </select>
+  <label class="ui-switch-l" for="ui-page">頁面<span class="ui-switch-en"> Page</span></label>
+  <select class="ui-switch-p" id="ui-page" name="page" autocomplete="off">
+    <optgroup label="A 風格 Style A">
+      <option value="index">索引 Index</option>
+      <option value="short-selling">大市沽空 Short selling</option>
+      <option value="monitor">監察 Monitor</option>
+      <option value="screener">篩選 Screener</option>
+      <option value="chart">圖表 Chart</option>
+      <option value="palette">命令 Palette</option>
+      <option value="layouts" selected>版面 Layouts</option>
+    </optgroup>
+    <optgroup label="評估 Report &amp; Compare">
+      <option value="@report">報告 Report</option>
+      <option value="@compare-hb">三方對照 Compare (3-way)</option>
+      <option value="@compare-b">A/B 對照 Compare (A/B)</option>
+    </optgroup>
   </select>
   <button class="ui-switch-go" type="submit">Go</button>
 </form>

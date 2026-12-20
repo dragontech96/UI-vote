@@ -557,12 +557,18 @@ body { display: flex; flex-direction: column; overflow: hidden; }
   .hkx .hkx-grid-2, .hkx .hkx-side, .hkx .hkx-side-380 { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---- UI switcher (T058): form.ui-switch inside nav.hk-switch on compare.html (GET ../ui-switch.html, resolved by app/ui-switch.ts). Options: A / Hybrid B / Report. */
-.hk-top .ui-switch { display: flex; align-items: center; gap: 6px; margin: 0; min-width: 0; }
+/* ---- UI switcher (T067/T068): two-box form.ui-switch (Style + Page + Go, GET ../ui-switch.html, resolved by app/ui-switch.ts). */
+.hk-top .ui-switch { display: flex; align-items: center; gap: 5px; margin: 0; min-width: 0; }
 .hk-top .ui-switch-l { color: var(--text-2); font-size: 12px; white-space: nowrap; }
 .hk-top .ui-switch select, .hk-top .ui-switch button { height: 28px; font: inherit; font-size: 13px; color: var(--text); background: var(--bg-3); border: 1px solid var(--line); border-radius: var(--hkx-radius); }
-.hk-top .ui-switch select { padding: 0 26px 0 8px; max-width: 260px; }
-.hk-top .ui-switch button { padding: 0 10px; font-size: 12px; cursor: pointer; }
+.hk-top .ui-switch select { padding: 0 22px 0 8px; min-width: 0; }
+.hk-top .ui-switch-s { max-width: 148px; }
+.hk-top .ui-switch-p { max-width: 204px; }
+.hk-top .ui-switch button { padding: 0 10px; font-size: 12px; cursor: pointer; flex: 0 0 auto; }
 .hk-top .ui-switch select:hover, .hk-top .ui-switch button:hover { border-color: var(--text-2); }
 .hk-top .ui-switch select:focus-visible, .hk-top .ui-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-@media (max-width: 520px) { .hk-top .ui-switch-l { display: none; } }
+@media (max-width: 960px) { .hk-top .ui-switch-en { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 520px) {
+  .hk-top .ui-switch-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hk-top .ui-switch-s, .hk-top .ui-switch-p { max-width: 120px; }
+}

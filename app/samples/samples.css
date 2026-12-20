@@ -26,6 +26,9 @@
 }
 
 .sp-symbol-detail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text-secondary);
   font-size: var(--text-meta);
   white-space: nowrap;
@@ -599,18 +602,28 @@
   font-size: 12px;
 }
 
-/* ── UI switcher (plan ui-switch-r2-FINAL §2.4): form.ui-switch → ../ui-switch.html. No transitions, no tc-* selector. ── */
+/* ── UI switcher (plan ui-switch-r3-agy-neon-high §3.2): two-box form.ui-switch (Style + Page + Go) → ../ui-switch.html. No transitions, no tc-* selector. ── */
 .ui-switch {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
+  min-width: 0;
 }
 
 .ui-switch-l {
   color: var(--text-tertiary);
   font-size: var(--text-meta);
   white-space: nowrap;
+}
+
+/* The English half of each label is visually hidden in the 36px top bar (kept for screen readers). */
+.ui-switch-en {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .ui-switch select,
@@ -625,13 +638,22 @@
 }
 
 .ui-switch select {
-  padding: 0 22px 0 6px;
-  max-width: 240px;
+  padding: 0 20px 0 6px;
+  min-width: 0;
+}
+
+.ui-switch-s {
+  max-width: 132px;
+}
+
+.ui-switch-p {
+  max-width: 176px;
 }
 
 .ui-switch button {
   padding: 0 8px;
   cursor: pointer;
+  flex: 0 0 auto;
 }
 
 .ui-switch select:hover,
@@ -647,6 +669,14 @@
 
 .sp-index .ui-switch {
   margin: 0 0 16px;
+}
+
+.sp-index .ui-switch-en {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
 }
 
 /* ── short-selling.html (Style A 大市沽空): KPI deltas in the short-selling hues, never --dir-*; provenance list ── */

@@ -11,14 +11,17 @@
   <link rel="stylesheet" href="./ui-switch.css">
   <script type="module" src="./ui-switch.js"></script>
 </head>
-<!-- UI switcher router (plan ui-switch-r2-FINAL §2.3): every page's form.ui-switch GETs here with ?to=<path relative to app/>; ui-switch.ts replaces the location. Sample / synthetic data pages only. -->
+<!-- UI switcher router (plan ui-switch-r3-agy-neon-high §4): every page's form.ui-switch GETs here with ?style=&page=&from= (legacy ?to=); ui-switch.ts resolves it through ui-catalogue.ts and replaces the location. Sample / synthetic data pages only. -->
 <body data-tc-switch="router">
   <main class="sw">
     <p id="sw-msg">Switching UI…</p>
     <ul id="sw-links">
       <li><a href="./samples/index.html">A 風格 Style A</a></li>
-      <li><a href="./hybrid-b/index.html">混合 B Hybrid B-core</a></li>
+      <li><a href="./prototypes/index.html">B 原版 Style B</a></li>
+      <li><a href="./hybrid-b/index.html">混合 B Hybrid B</a></li>
       <li><a href="./report/index.html">報告 Report</a></li>
+      <li><a href="./hybrid-b/compare.html">三方對照 Compare (3-way)</a></li>
+      <li><a href="./prototypes/compare.html">A/B 對照 Compare (A/B)</a></li>
     </ul>
   </main>
 </body>
