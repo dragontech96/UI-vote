@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>A / B 對照 Compare · Set B 原型 · Tao Coalesco</title>
+<link rel="stylesheet" href="./hkx-tokens.css">
+<link rel="stylesheet" href="./hkx.css">
+</head>
+<!-- Set B prototype "compare": the Set A page rebuilt as a static page in the HKEX dash UI language (dayu/HKEX-scrape/dashboard: shell, cards, chips, segmented controls, SVG panes). Data frozen from app/samples/data.ts, END 2026-12-18 20:59 UTC. No script. -->
+<body data-tc-proto="compare">
+  <header class="hk-top">
+    <h1>Tao Coalesco</h1>
+    <nav class="hk-switch" aria-label="UI style"><form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-current="report">
+  <label class="ui-switch-l" for="ui-switch">UI</label>
+  <select class="ui-switch-s" id="ui-switch" name="to" autocomplete="off">
+    <option value="samples/index.html" data-ui="a">A 風格 Style A</option>
+    <option value="hybrid-b/index.html" data-ui="hb">混合 B Hybrid B-core</option>
+    <option value="report/index.html" data-ui="report" selected>報告 Report</option>
+  </select>
+  <button class="ui-switch-go" type="submit">Go</button>
+</form></nav>
+    <span class="hk-tz">All times UTC</span>
+  </header>
+  <main id="hk-view"><div class="hk-view-box"><div class="hkx hkx-view">
+    <div class="hkx-toolbar" role="toolbar" aria-label="Set B 原型 toolbar">
+      <div class="hkx-tb-lead hkx-tb-lead-tabs"><span class="hkx-tb-title">Set B 原型</span><nav class="hkx-tabs" aria-label="Set B prototype pages"><a class="hkx-tab" href="./monitor.html">監察<span class="hkx-tab-en">Monitor</span></a><a class="hkx-tab" href="./screener.html">篩選<span class="hkx-tab-en">Screener</span></a><a class="hkx-tab" href="./chart.html">圖表<span class="hkx-tab-en">Chart</span></a><a class="hkx-tab" href="./palette.html">命令<span class="hkx-tab-en">Palette</span></a><a class="hkx-tab" href="./layouts.html">版面<span class="hkx-tab-en">Layouts</span></a></nav></div>
+      <div class="hkx-tb-right"><div class="hkx-tb-chips" aria-live="polite"><span class="hkx-chip hkx-chip-ok" title="END_MS of app/samples/data.ts: every synthetic series ends here">數據截至 as of 2026-12-18 20:59 UTC</span><span class="hkx-chip hkx-chip-sample" title="frozen from app/samples/data.ts · not real">sample data</span></div><button type="button" class="hkx-btn" title="Fetch the latest days for the panel on screen (live server), then reload it" aria-label="Refresh">⟳<span class="hkx-tb-hide"> Refresh</span></button><div class="hkx-menu"><button type="button" class="hkx-btn hkx-btn-icon" aria-haspopup="true" aria-expanded="false" title="Display settings">⚙<span class="hkx-sr">Settings</span></button></div></div>
+    </div>
+    <div class="hkx-body"><div class="hkx-panel">
+      <nav class="hkx-links" aria-label="Pairs"><a href="#pair-monitor">監察 Monitor</a> · <a href="#pair-screener">篩選 Screener</a> · <a href="#pair-chart">圖表 Chart</a> · <a href="#pair-palette">命令 Palette</a> · <a href="#pair-layouts">版面 Layouts</a> · <a href="#pair-index">Index 索引</a> · <a href="./short-selling.html">大市沽空 B as-is</a> · <a href="../samples/short-selling.html">大市沽空 Style A</a> · <a href="../hybrid-b/compare.html">對照 Hybrid compare</a> · <a href="../report/index.html">報告 Report</a> · <a href="../samples/index.html">Set A 範例 Samples</a> · <a href="./index.html">Set B 原型 Prototypes</a></nav>
+      <section class="hkx-card" aria-labelledby="hkx-h-pair-monitor" data-panel="pair-monitor" id="pair-monitor">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-pair-monitor">監察 Monitor<span class="hkx-card-sub">Futures, macro, correlation and ES1! 5m</span></h2><div class="hkx-chips"><a class="hkx-chip" href="../samples/monitor.html">Open Set A ↗</a><a class="hkx-chip" href="./monitor.html">Open Set B ↗</a></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-pair-grid">
+<figure class="hkx-frame"><figcaption>Set A · v2 framework, interactive</figcaption><div class="hkx-frame__clip"><iframe src="../samples/monitor.html" loading="lazy" tabindex="-1" title="Set A: monitor"></iframe></div></figure>
+<figure class="hkx-frame"><figcaption>Set B · HKEX dash language, static</figcaption><div class="hkx-frame__clip"><iframe src="./monitor.html" loading="lazy" tabindex="-1" title="Set B: monitor"></iframe></div></figure>
+</div>
+<ul class="hkx-diff">
+<li>Chrome and layout: A rail, drawer and draggable splitters; B the HKEX top bar, tab strip and four stacked hkx-cards with chips.</li>
+<li>Encoding: A canvas chart and heat-matrix element; B an hkx-heat table and an SVG in the HKEX canvas idiom (16px pane titles, filled candles, last-value tag).</li>
+<li>State: A live link groups; B neutral 連動 Link chips and one tinted hkx-bs-sel row.</li>
+</ul>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Previews at 46% of 1440×900 · open either side full size</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-pair-screener" data-panel="pair-screener" id="pair-screener">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-pair-screener">篩選 Screener<span class="hkx-card-sub">2,400 rows · Momentum · VQYV.C</span></h2><div class="hkx-chips"><a class="hkx-chip" href="../samples/screener.html">Open Set A ↗</a><a class="hkx-chip" href="./screener.html">Open Set B ↗</a></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-pair-grid">
+<figure class="hkx-frame"><figcaption>Set A · v2 framework, interactive</figcaption><div class="hkx-frame__clip"><iframe src="../samples/screener.html" loading="lazy" tabindex="-1" title="Set A: screener"></iframe></div></figure>
+<figure class="hkx-frame"><figcaption>Set B · HKEX dash language, static</figcaption><div class="hkx-frame__clip"><iframe src="./screener.html" loading="lazy" tabindex="-1" title="Set B: screener"></iframe></div></figure>
+</div>
+<ul class="hkx-diff">
+<li>Chrome and layout: A 60/40 splitter; B two cards beside a 340px chart under a four-tile band.</li>
+<li>Encoding: A 2,400 virtualised rows; B a 16-row hkx-dt with hkx-cellbar sector bars and an hkx-bs-all average row.</li>
+<li>State: A worker progress pill; B the Momentum preset frozen in hkx-seg / hkx-toggle controls.</li>
+</ul>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Previews at 46% of 1440×900 · open either side full size</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-pair-chart" data-panel="pair-chart" id="pair-chart">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-pair-chart">圖表 Chart<span class="hkx-card-sub">ES1! 1m · SMA 20 · RSI 14</span></h2><div class="hkx-chips"><a class="hkx-chip" href="../samples/chart.html">Open Set A ↗</a><a class="hkx-chip" href="./chart.html">Open Set B ↗</a></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-pair-grid">
+<figure class="hkx-frame"><figcaption>Set A · v2 framework, interactive</figcaption><div class="hkx-frame__clip"><iframe src="../samples/chart.html" loading="lazy" tabindex="-1" title="Set A: chart"></iframe></div></figure>
+<figure class="hkx-frame"><figcaption>Set B · HKEX dash language, static</figcaption><div class="hkx-frame__clip"><iframe src="./chart.html" loading="lazy" tabindex="-1" title="Set B: chart"></iframe></div></figure>
+</div>
+<ul class="hkx-diff">
+<li>Chrome and layout: A drawer metrics card; B a 340px column of hkx-dt tables.</li>
+<li>Encoding: A 1,200 bars on canvas; B 120 bars as SVG with HKEX panes, an amber key level and a last-value tag.</li>
+<li>State: A live crosshair, pan and zoom; B a pinned crosshair with an hkx-tip databox and a warn chip for the armed alert.</li>
+</ul>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Previews at 46% of 1440×900 · open either side full size</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-pair-palette" data-panel="pair-palette" id="pair-palette">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-pair-palette">命令 Palette<span class="hkx-card-sub">&quot;nq&quot; → NQ1!, then QQQ</span></h2><div class="hkx-chips"><a class="hkx-chip" href="../samples/palette.html">Open Set A ↗</a><a class="hkx-chip" href="./palette.html">Open Set B ↗</a></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-pair-grid">
+<figure class="hkx-frame"><figcaption>Set A · v2 framework, interactive</figcaption><div class="hkx-frame__clip"><iframe src="../samples/palette.html" loading="lazy" tabindex="-1" title="Set A: palette"></iframe></div></figure>
+<figure class="hkx-frame"><figcaption>Set B · HKEX dash language, static</figcaption><div class="hkx-frame__clip"><iframe src="./palette.html" loading="lazy" tabindex="-1" title="Set B: palette"></iframe></div></figure>
+</div>
+<ul class="hkx-diff">
+<li>Chrome and layout: A centred command-palette dialog; B the HKEX code-search combobox (hkx-sugg) under the input.</li>
+<li>Encoding: A scope grammar and highlighted matched ranges; B code and name rows only, no highlight.</li>
+<li>State: A ranks as you type; B the frozen &quot;nq&quot; result, NQ1! then QQQ.</li>
+</ul>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Previews at 46% of 1440×900 · open either side full size</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-pair-layouts" data-panel="pair-layouts" id="pair-layouts">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-pair-layouts">版面 Layouts<span class="hkx-card-sub">Matrix, Treasury curve, wire</span></h2><div class="hkx-chips"><a class="hkx-chip" href="../samples/layouts.html">Open Set A ↗</a><a class="hkx-chip" href="./layouts.html">Open Set B ↗</a></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-pair-grid">
+<figure class="hkx-frame"><figcaption>Set A · v2 framework, interactive</figcaption><div class="hkx-frame__clip"><iframe src="../samples/layouts.html" loading="lazy" tabindex="-1" title="Set A: layouts"></iframe></div></figure>
+<figure class="hkx-frame"><figcaption>Set B · HKEX dash language, static</figcaption><div class="hkx-frame__clip"><iframe src="./layouts.html" loading="lazy" tabindex="-1" title="Set B: layouts"></iframe></div></figure>
+</div>
+<ul class="hkx-diff">
+<li>Chrome and layout: A preset buttons and a drawer vault; B hkx-seg glyph buttons and a saved-layouts table.</li>
+<li>Encoding: A canvas yield curve; B an SVG curve with hkx-leg legend buttons.</li>
+<li>State: A editable JSON; B a read-only hkx-cli block.</li>
+</ul>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Previews at 46% of 1440×900 · open either side full size</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-pair-index" data-panel="pair-index" id="pair-index">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-pair-index">Index 索引<span class="hkx-card-sub">Navigation: every pair, the reference panel and both indexes</span></h2><div class="hkx-chips"><a class="hkx-chip" href="../samples/index.html">Open Set A ↗</a><a class="hkx-chip" href="./index.html">Open Set B ↗</a></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-pair-grid">
+<figure class="hkx-frame"><figcaption>Set A · v2 framework, interactive</figcaption><div class="hkx-frame__clip"><iframe src="../samples/index.html" loading="lazy" tabindex="-1" title="Set A: index"></iframe></div></figure>
+<figure class="hkx-frame"><figcaption>Set B · HKEX dash language, static</figcaption><div class="hkx-frame__clip"><iframe src="./index.html" loading="lazy" tabindex="-1" title="Set B: index"></iframe></div></figure>
+</div>
+<ul class="hkx-diff">
+<li>Chrome and layout: A a list page on framework tokens; B one HKEX card with tiles and a table.</li>
+<li>Encoding: A links only; B tiles, chips and hkx-links.</li>
+<li>State: both static; B names the frozen state of every twin.</li>
+</ul>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Previews at 46% of 1440×900 · open either side full size</div></footer>
+      </section>
+    </div></div>
+  </div></div></main>
+</body>
+</html>

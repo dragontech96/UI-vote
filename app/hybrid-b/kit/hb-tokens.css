@@ -1,0 +1,34 @@
+/* Hybrid B-core tokens (DESIGN.md v3 §3.1–3.2). The only kit file allowed colour literals (static-rules TOKEN_FILES).
+   Property names match app/prototypes/hkx-tokens.css (B as-is) so a page can swap sheets; three dark cells are the
+   graft-1 patch (--bg, --text, --muted), the light block is the Wulu palette with three AA-darkened cells
+   (--up, --down, --dir-call) and --bg-2 #fafbfc. Every ratio quoted in DESIGN §3 was computed on these values. */
+:root {
+  color-scheme: dark;
+  --bg: #121316; --bg-2: #14171c; --bg-3: #1b1f26; --line: #2a313b; --grid: #1f252d;
+  --text: #d6d8de; --text-2: #9aa4b2; --muted: #898a90; --accent: #3d8bfd;
+  --up: #26a69a; --down: #ef5350; --warn: #e0a83a; --error: #ff6b6b; --amber: #e0a83a;
+  --dir-bull: #26a69a; --dir-bear: #e07bb8; --dir-call: #4c9aff; --dir-put: #ffa726;
+  --topbar-h: 40px;
+  --hkx-short: #8ab4f8; --hkx-short-up: #ff9f43; --hkx-ratio-2: #b26bff; --hkx-turnover: #2ec4b6; --hkx-sample: #b26bff; --hkx-radius: 6px;
+  --on-accent: var(--bg); --hkx-shadow: rgba(18, 19, 22, .45); --hkx-radius-pill: 10px; --hkx-radius-track: 8px;
+  --hkx-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang HK", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --hkx-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --hkx-split-min: 1200px;
+  --motion-chrome: 150ms;
+  font-family: var(--hkx-font-sans);
+  font-size: 14px;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f7; --bg-2: #fafbfc; --bg-3: #eef0f3; --line: #d9dde3; --grid: #eceff3;
+  --text: #1d1d1f; --text-2: #4b5563; --muted: #666e7a; --accent: #1d6fe0;
+  --up: #117852; --down: #c0283a; --warn: #a85600; --error: var(--down); --amber: #a85600;
+  --dir-bull: #117852; --dir-bear: #b0366f; --dir-call: #1961c8; --dir-put: #c2410c;
+  --hkx-short: #2b5fb3; --hkx-short-up: #c2410c; --hkx-ratio-2: #7c3aed; --hkx-turnover: #0f766e; --hkx-sample: #7c3aed;
+  --on-accent: var(--bg-2); --hkx-shadow: rgba(29, 29, 31, .16);
+}
+/* D/styles.css:47 — the live sheet's own light override, kept so a host that sets only data-theme still gets AA short colours. */
+[data-theme="light"] .hkx { --hkx-short: #2b5fb3; --hkx-short-up: #c2410c; --hkx-ratio-2: #7c3aed; --hkx-sample: #7c3aed; --hkx-turnover: #0f766e; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-chrome: 0ms; }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-density="review">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Samples · Tao Coalesco v2</title>
+  <link rel="stylesheet" href="../../src/styles/tokens.css">
+  <link rel="stylesheet" href="../../src/styles/base.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="./samples.css">
+  <script type="module" src="./index.js"></script>
+</head>
+<!-- Entry point for the v2 sample pages. Serve with `node scripts/serve.ts --port 4173` from workspace/ and open /app/samples/index.html in the owner's isolated browser. -->
+<body data-tc-sample="index">
+  <main class="sp-index">
+    <div class="sp-index__inner">
+      <form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-current="a">
+  <label class="ui-switch-l" for="ui-switch">UI</label>
+  <select class="ui-switch-s" id="ui-switch" name="to" autocomplete="off">
+    <option value="samples/index.html" data-ui="a" selected>A 風格 Style A</option>
+    <option value="hybrid-b/index.html" data-ui="hb">混合 B Hybrid B-core</option>
+    <option value="report/index.html" data-ui="report">報告 Report</option>
+  </select>
+  <button class="ui-switch-go" type="submit">Go</button>
+</form>
+      <h1>Tao Coalesco · DESIGN v2 samples</h1>
+      <p class="sp-index__lede">Static pages built on the workspace framework with synthetic, seeded data. Everything runs on this machine: no fonts, scripts or data come from the network. Check them at 1440×900. Add <code>?audit=1</code> to any page to run its in-page audit into the drawer.</p>
+      <ul class="sp-index__list">
+        <li>
+          <a href="./monitor.html">monitor.html</a>
+          <p class="sp-index__what">Monitor 2×2: futures and macro watchlists, an 8×8 correlation matrix and a chart.</p>
+          <p class="sp-index__proves">Proves density per pane (26px dense rows beside a chart-density pane), 1px pane gaps, neutral chrome and link groups: a futures row moves the chart and the matrix (group A); the macro list is group B and moves nobody. Zero document scroll.</p>
+        </li>
+        <li>
+          <a href="./screener.html">screener.html</a>
+          <p class="sp-index__what">Screener (60%) beside a chart (40%) over 2,400 synthetic rows.</p>
+          <p class="sp-index__proves">Proves the 3-tier header, a virtualised sticky table, sort and filter as worker jobs inside the local-only zone (zero network), the progress pill on a 450ms preset rebuild (hidden under 150ms), the freshness badge, and the chart following the selected row.</p>
+        </li>
+        <li>
+          <a href="./chart.html">chart.html</a>
+          <p class="sp-index__what">Chart deep-dive: a live 1m chart with an RSI 14 sub-pane and a metrics card in the drawer.</p>
+          <p class="sp-index__proves">Proves TradingView-clean tokens (hollow-up / filled-down candles, SMA 20, one yellow key level, last-price tag with countdown, HUD, DS badge), viewport maths (drag, wheel, axis scale), stack geometry, the crosshair shared with the card, and a single armed control.</p>
+        </li>
+        <li>
+          <a href="./palette.html">palette.html</a>
+          <p class="sp-index__what">The ⌘K command palette, open on load with "nq" over the monitor layout (<code>?q=</code> changes the query).</p>
+          <p class="sp-index__proves">Proves ranking over 50+ tickers, views, layouts and commands, highlighted matched ranges, the hint column, scopes (&gt; @ # :), no dimming behind the palette, and Enter publishing the ticker into link group A.</p>
+        </li>
+        <li>
+          <a href="./layouts.html">layouts.html</a>
+          <p class="sp-index__what">The five layout presets as glyphs, rendered live, with save and load.</p>
+          <p class="sp-index__proves">Proves the layout model end to end: split trees, 1px splitters that resize, every pane kind mounting, and a MemoryVault round trip through serializeLayout / parseLayout.</p>
+        </li>
+        <li>
+          <a href="./short-selling.html">short-selling.html</a>
+          <p class="sp-index__what">大市沽空 in Style A: HSI candles over ratio bars + 5MA and turnover, 23-column table, KPI and provenance in the drawer; frozen into short-selling-data.ts as of 2026-11-27. Sample / synthetic data, not real.</p>
+          <p class="sp-index__proves">Proves the v2 framework on the owner's HKEX data shape: one canvas with three stacked panes (HSI candles, ratio bars + 5MA, turnover), the hatched fallback band and band-crossing marks, a 23-column tc-table linked to the chart through group A, z (60d) and the 60d mean beside the headline ratio, and the provenance of every source. The B as-is snapshot moved to <a href="../prototypes/short-selling.html">../prototypes/short-selling.html</a>.</p>
+        </li>
+        <li>
+          <a href="../prototypes/compare.html">../prototypes/compare.html</a>
+          <p class="sp-index__what">Set B: every page above rebuilt as a static page in the HKEX dashboard's own UI language, side by side with its Set A twin.</p>
+          <p class="sp-index__proves">Shows the two languages on the same data: the v2 framework (Set A) against the owner's HKEX shell, cards, chips, segmented controls and SVG panes (Set B).</p>
+        </li>
+        <li>
+          <a href="../report/index.html">../report/index.html</a>
+          <p class="sp-index__what">報告 Report: Style A vs Hybrid B-core graded on 22 points over 5 weighted criteria (T064), with the verdict, the top-5 fixes for each UI and links to the side-by-side compare pages.</p>
+          <p class="sp-index__proves">A generated, script-free document page: the weighted totals are recomputed from the grading tables, never typed.</p>
+        </li>
+      </ul>
+      <p class="sp-index__meta">Spec: DESIGN.md v2 · build contract: workspace/docs/BUILD-CONTRACT-v2.md §4 · sources: workspace/app/samples/. Visual behaviour is not verified until the owner's browser check.</p>
+    </div>
+  </main>
+</body>
+</html>

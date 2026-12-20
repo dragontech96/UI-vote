@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-density="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Command palette · Tao Coalesco v2 sample</title>
+  <link rel="stylesheet" href="../../src/styles/tokens.css">
+  <link rel="stylesheet" href="../../src/styles/base.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="./samples.css">
+  <script type="module" src="./palette.js"></script>
+</head>
+<!-- v2 sample: monitor-2x2 with the ⌘K palette open on load, buffer "nq" (?q= overrides). Enter publishes the top ticker into group A. -->
+<body data-tc-sample="palette">
+  <tc-shell data-rail="open" data-drawer="collapsed">
+    <tc-top-bar data-area="topbar">
+      <a class="sp-brand" href="./index.html" title="All samples">Tao Coalesco</a>
+      <span class="sp-sep" aria-hidden="true"></span>
+      <form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-current="a">
+  <label class="ui-switch-l" for="ui-switch">UI</label>
+  <select class="ui-switch-s" id="ui-switch" name="to" autocomplete="off">
+    <option value="samples/palette.html" data-ui="a" selected>A 風格 Style A</option>
+    <option value="hybrid-b/index.html" data-ui="hb">混合 B Hybrid B-core</option>
+    <option value="report/index.html" data-ui="report">報告 Report</option>
+  </select>
+  <button class="ui-switch-go" type="submit">Go</button>
+</form>
+      <span class="tc-top-bar__symbol mono" id="sp-symbol">ES1!</span>
+      <span class="sp-symbol-detail mono" id="sp-symbol-detail">E-mini S&amp;P 500 · CME</span>
+      <tc-freshness id="sp-fresh"></tc-freshness>
+      <span class="tc-top-bar__spacer"></span>
+      <span class="sp-top-meta">Layout <b class="mono" id="sp-layout">monitor-2x2</b></span>
+      <span class="sp-top-meta">Active <b class="mono" id="sp-active">w1</b></span>
+      <button class="sp-cmdk" id="sp-palette-btn" type="button" title="Command palette (⌘K or /)"><span>Ticker, view, layout or command</span><kbd>⌘K</kbd></button>
+    </tc-top-bar>
+
+    <nav data-area="rail" aria-label="Tools">
+      <button class="tc-rail__btn" type="button" title="Crosshair (Space locks)">⌖</button>
+      <button class="tc-rail__btn" type="button" title="Trend line">╱</button>
+      <button class="tc-rail__btn" type="button" title="Key level (Alt+H)">△</button>
+      <button class="tc-rail__btn" type="button" title="Layouts (@ in the palette)">⊞</button>
+      <button class="tc-rail__btn" type="button" title="Toggle drawer (])" id="sp-drawer-toggle">⇥</button>
+      <button class="tc-rail__btn" type="button" title="Collapse rail ([)" id="sp-rail-toggle">‹</button>
+    </nav>
+
+    <main data-area="main">
+      <tc-workspace id="sp-ws" data-density="dense"></tc-workspace>
+    </main>
+
+    <aside data-area="drawer" id="sp-drawer" aria-label="Inspector">
+      <div id="sp-audit"></div>
+      <section class="sp-drawer__sec" aria-labelledby="sp-h-scopes">
+        <h3 class="sp-drawer__h" id="sp-h-scopes">Palette scopes</h3>
+        <dl class="sp-keys">
+          <dt>nq</dt><dd>All kinds; tickers win ties</dd>
+          <dt>&gt; link</dt><dd>Commands only</dd>
+          <dt>@ mon</dt><dd>Layouts only</dd>
+          <dt># scr</dt><dd>Views only</dd>
+          <dt>:15 · :1D</dt><dd>Interval into the active pane's group</dd>
+          <dt>Tab</dt><dd>Cycle all → ticker → view → layout → command</dd>
+          <dt>↵ · ⇧↵</dt><dd>Run into group · open in a new split pane</dd>
+        </dl>
+      </section>
+      <section class="sp-drawer__sec" aria-labelledby="sp-h-log">
+        <h3 class="sp-drawer__h" id="sp-h-log">Link events</h3>
+        <ol class="sp-log mono" id="sp-log"></ol>
+      </section>
+    </aside>
+
+    <tc-status-strip data-area="status" session="RTH · Closed">
+      <div data-region="horizon" class="sp-horizon"><span>Scopes</span><span class="sp-kbd">&gt; commands</span><span class="sp-kbd">@ layouts</span><span class="sp-kbd"># views</span><span class="sp-kbd">: interval</span><span>· Tab cycles · ↵ runs into group A · ⇧↵ new pane · synthetic sample data</span></div>
+    </tc-status-strip>
+  </tc-shell>
+</body>
+</html>

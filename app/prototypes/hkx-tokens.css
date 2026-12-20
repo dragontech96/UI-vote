@@ -1,0 +1,12 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d0f12; --bg-2: #14171c; --bg-3: #1b1f26; --line: #2a313b; --grid: #1f252d;
+  --text: #e3e7ed; --text-2: #9aa4b2; --muted: #6b7583; --accent: #3d8bfd;
+  --up: #26a69a; --down: #ef5350; --warn: #e0a83a; --error: #ff6b6b; --amber: #e0a83a;
+  --dir-bull: #26a69a; --dir-bear: #e07bb8; --dir-call: #4c9aff; --dir-put: #ffa726;
+  --topbar-h: 40px;
+  --hkx-short: #8ab4f8; --hkx-short-up: #ff9f43; --hkx-ratio-2: #b26bff; --hkx-turnover: #2ec4b6; --hkx-sample: #b26bff; --hkx-radius: 6px;
+  --on-accent: #f2f5f9; --hkx-shadow: rgba(13, 15, 18, .45); --hkx-radius-pill: 10px; --hkx-radius-track: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang HK", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  font-size: 14px;
+}

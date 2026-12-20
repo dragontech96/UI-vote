@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-density="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Switch UI · Tao Coalesco</title>
+  <link rel="stylesheet" href="../src/styles/tokens.css">
+  <link rel="stylesheet" href="../src/styles/base.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+  <link rel="stylesheet" href="./ui-switch.css">
+  <script type="module" src="./ui-switch.js"></script>
+</head>
+<!-- UI switcher router (plan ui-switch-r2-FINAL §2.3): every page's form.ui-switch GETs here with ?to=<path relative to app/>; ui-switch.ts replaces the location. Sample / synthetic data pages only. -->
+<body data-tc-switch="router">
+  <main class="sw">
+    <p id="sw-msg">Switching UI…</p>
+    <ul id="sw-links">
+      <li><a href="./samples/index.html">A 風格 Style A</a></li>
+      <li><a href="./hybrid-b/index.html">混合 B Hybrid B-core</a></li>
+      <li><a href="./report/index.html">報告 Report</a></li>
+    </ul>
+  </main>
+</body>
+</html>

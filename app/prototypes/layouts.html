@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>版面 Layouts · Set B 原型 · Tao Coalesco</title>
+<link rel="stylesheet" href="./hkx-tokens.css">
+<link rel="stylesheet" href="./hkx.css">
+</head>
+<!-- Set B prototype "layouts": the Set A page rebuilt as a static page in the HKEX dash UI language (dayu/HKEX-scrape/dashboard: shell, cards, chips, segmented controls, SVG panes). Data frozen from app/samples/data.ts, END 2026-12-18 20:59 UTC. No script. -->
+<body data-tc-proto="layouts">
+  <header class="hk-top">
+    <h1>Tao Coalesco</h1>
+    <nav class="hk-switch" aria-label="Views"><a href="./index.html" aria-current="page">Set B 原型 Prototypes</a><a href="../samples/index.html">Set A 範例 Samples</a></nav>
+    <span class="hk-tz">All times UTC</span>
+  </header>
+  <main id="hk-view"><div class="hk-view-box"><div class="hkx hkx-view">
+    <div class="hkx-toolbar" role="toolbar" aria-label="Set B 原型 toolbar">
+      <div class="hkx-tb-lead hkx-tb-lead-tabs"><span class="hkx-tb-title">Set B 原型</span><nav class="hkx-tabs" aria-label="Set B prototype pages"><a class="hkx-tab" href="./monitor.html">監察<span class="hkx-tab-en">Monitor</span></a><a class="hkx-tab" href="./screener.html">篩選<span class="hkx-tab-en">Screener</span></a><a class="hkx-tab" href="./chart.html">圖表<span class="hkx-tab-en">Chart</span></a><a class="hkx-tab" href="./palette.html">命令<span class="hkx-tab-en">Palette</span></a><a class="hkx-tab" href="./layouts.html" aria-current="page">版面<span class="hkx-tab-en">Layouts</span></a></nav></div>
+      <div class="hkx-tb-right"><div class="hkx-tb-chips" aria-live="polite"><span class="hkx-chip hkx-chip-ok" title="END_MS of app/samples/data.ts: every synthetic series ends here">數據截至 as of 2026-12-18 20:59 UTC</span><span class="hkx-chip hkx-chip-sample" title="frozen from app/samples/data.ts · not real">sample data</span></div><button type="button" class="hkx-btn" title="Fetch the latest days for the panel on screen (live server), then reload it" aria-label="Refresh">⟳<span class="hkx-tb-hide"> Refresh</span></button><div class="hkx-menu"><button type="button" class="hkx-btn hkx-btn-icon" aria-haspopup="true" aria-expanded="false" title="Display settings">⚙<span class="hkx-sr">Settings</span></button></div></div>
+    </div>
+    <div class="hkx-body"><div class="hkx-panel">
+      <div class="hkx-kpis hkx-kpis-4"><div class="hkx-kpi hkx-kpi-lead"><div class="hkx-kpi-l">使用中 Active layout</div><div class="hkx-kpi-v">macro-board</div><div class="hkx-kpi-s">3 panes · m1 matrix A · y1 yield B · n1 wire A</div></div><div class="hkx-kpi"><div class="hkx-kpi-l">Saved in vault 已儲存</div><div class="hkx-kpi-v">2</div><div class="hkx-kpi-s">asia-open · macro-board (layout:last)</div></div><div class="hkx-kpi"><div class="hkx-kpi-l">Round trip 往返</div><div class="hkx-kpi-v">parseLayout ✓ v2</div><div class="hkx-kpi-s">validateLayout → [] for all 5 presets</div></div><div class="hkx-kpi"><div class="hkx-kpi-l">US 10Y</div><div class="hkx-kpi-v">4.520%</div><div class="hkx-kpi-s">1W ago 4.417% · 2s10s +28.0 bps</div></div></div>
+      <div class="hkx-side hkx-side-380">
+        <div class="hkx-col">
+      <section class="hkx-card" aria-labelledby="hkx-h-lay-matrix" data-panel="lay-matrix">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-lay-matrix">相關性 Matrix<span class="hkx-card-sub">m1 · 8×8</span></h2><div class="hkx-chips"><span class="hkx-chip hkx-chip-src" data-group="A" title="連動 Link group A">連動 Link A</span></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-heat-legend"><span class="hkx-muted">|r|</span><span class="hkx-key" style="background: color-mix(in srgb, var(--accent) 0%, transparent)"></span>0<span class="hkx-key" style="background: color-mix(in srgb, var(--accent) 10%, transparent)"></span>0.25<span class="hkx-key" style="background: color-mix(in srgb, var(--accent) 20%, transparent)"></span>0.50<span class="hkx-key" style="background: color-mix(in srgb, var(--accent) 30%, transparent)"></span>0.75<span class="hkx-key" style="background: color-mix(in srgb, var(--accent) 40%, transparent)"></span>1.00<span class="hkx-key hkx-key-focus"></span>ES1! · Link A<span class="hkx-muted">· 250 daily returns · Pearson</span></div>
+<div class="hkx-heat-wrap"><table class="hkx-heat"><caption class="hkx-sr">Correlation matrix, 8 × 8</caption>
+<thead><tr><th scope="col" class="hkx-heat-k">r</th><th scope="col">ES1!</th><th scope="col">NQ1!</th><th scope="col">YM1!</th><th scope="col">RTY1!</th><th scope="col">CL1!</th><th scope="col">GC1!</th><th scope="col">HG1!</th><th scope="col">BTC</th></tr></thead>
+<tbody>
+<tr class="hkx-heat-focus"><th scope="row" class="hkx-heat-k">ES1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 35%, transparent)">0.88</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 36%, transparent)">0.90</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 32%, transparent)">0.80</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.27</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 4%, transparent)">-0.11</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 17%, transparent)">0.42</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 12%, transparent)">0.31</td></tr>
+<tr><th scope="row" class="hkx-heat-k">NQ1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 35%, transparent)">0.88</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 34%, transparent)">0.84</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 31%, transparent)">0.78</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 8%, transparent)">0.19</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 9%, transparent)">-0.22</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 14%, transparent)">0.35</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 10%, transparent)">0.25</td></tr>
+<tr><th scope="row" class="hkx-heat-k">YM1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 36%, transparent)">0.90</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 34%, transparent)">0.84</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 31%, transparent)">0.77</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.28</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 4%, transparent)">-0.09</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 17%, transparent)">0.42</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.27</td></tr>
+<tr><th scope="row" class="hkx-heat-k">RTY1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 32%, transparent)">0.80</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 31%, transparent)">0.78</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 31%, transparent)">0.77</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 12%, transparent)">0.29</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 2%, transparent)">-0.05</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 14%, transparent)">0.36</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.28</td></tr>
+<tr><th scope="row" class="hkx-heat-k">CL1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.27</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 8%, transparent)">0.19</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.28</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 12%, transparent)">0.29</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 12%, transparent)">0.29</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 22%, transparent)">0.56</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 7%, transparent)">0.17</td></tr>
+<tr><th scope="row" class="hkx-heat-k">GC1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 4%, transparent)">-0.11</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 9%, transparent)">-0.22</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 4%, transparent)">-0.09</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 2%, transparent)">-0.05</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 12%, transparent)">0.29</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.28</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 1%, transparent)">0.03</td></tr>
+<tr><th scope="row" class="hkx-heat-k">HG1!</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 17%, transparent)">0.42</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 14%, transparent)">0.35</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 17%, transparent)">0.42</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 14%, transparent)">0.36</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 22%, transparent)">0.56</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.28</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 7%, transparent)">0.17</td></tr>
+<tr><th scope="row" class="hkx-heat-k">BTC</th><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 12%, transparent)">0.31</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 10%, transparent)">0.25</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.27</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 11%, transparent)">0.28</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 7%, transparent)">0.17</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 1%, transparent)">0.03</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 7%, transparent)">0.17</td><td class="hkx-heat-c hkx-num" style="background: color-mix(in srgb, var(--accent) 40%, transparent)">1.00</td></tr>
+</tbody>
+</table></div>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Source: sample, frozen from app/samples/data.ts · 靜態示例 static HTML + CSS, no script</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-lay-yield" data-panel="lay-yield">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-lay-yield">美債孳息 Treasury curve<span class="hkx-card-sub">y1 · 11 tenors</span></h2><div class="hkx-chips"><span class="hkx-chip hkx-chip-src" data-group="B" title="連動 Link group B">連動 Link B</span></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-chart-box"><div class="hkx-chart"><div class="hkx-legend"><button type="button" class="hkx-leg" aria-pressed="true" title="Show / hide Today 今日"><span class="hkx-sw" style="background: var(--hkx-short)"></span>Today 今日</button><button type="button" class="hkx-leg" aria-pressed="true" title="Show / hide 1W ago 一週前"><span class="hkx-sw hkx-sw-dash" style="background: var(--text-2)"></span>1W ago 一週前</button></div><div class="hkx-stage" role="img" tabindex="0" aria-label="US Treasury yield curve; 10Y 4.520% today, 4.417% a week ago.">
+<svg class="hkx-svg" viewBox="0 0 760 260" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="yc-t yc-d">
+<title id="yc-t">US Treasury yield curve, today vs one week ago</title><desc id="yc-d">Solid line: today, ending at the 30Y tag. Dashed line: one week ago. 10Y 4.520% today, 4.417% a week ago.</desc>
+<g class="hkx-grid" stroke="var(--grid)" stroke-width="1"><line x1="45" y1="205.3" x2="711" y2="205.3"/><line x1="45" y1="145.4" x2="711" y2="145.4"/><line x1="45" y1="85.5" x2="711" y2="85.5"/><line x1="45" y1="25.6" x2="711" y2="25.6"/></g>
+<clipPath id="yc-clip-0"><rect x="45" y="16" width="666" height="222"/></clipPath>
+<g clip-path="url(#yc-clip-0)"><polyline class="hkx-yc-wk" stroke="var(--text-2)" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="3 3" points="75.3,189.4 135.8,178.6 196.4,193.0 256.9,224.4 317.5,212.7 378.0,196.3 438.5,170.8 499.1,157.9 559.6,140.3 620.2,60.0 680.7,83.7"/><polyline class="hkx-yc" stroke="var(--hkx-short)" stroke-width="2" fill="none" stroke-linejoin="round" points="75.3,172.3 135.8,166.3 196.4,178.3 256.9,211.3 317.5,193.3 378.0,184.3 438.5,151.4 499.1,124.4 559.6,109.4 620.2,31.6 680.7,52.5"/></g>
+<g class="hkx-axis" fill="var(--text-2)" font-size="11" text-anchor="end" dominant-baseline="middle"><text x="39" y="205.3">4.20%</text><text x="39" y="145.4">4.40%</text><text x="39" y="85.5">4.60%</text><text x="39" y="25.6">4.80%</text></g>
+<g class="hkx-pane-t" fill="var(--text-2)" font-size="11" dominant-baseline="middle"><text x="45" y="8">孳息率 Yield (%)</text></g>
+<g class="hkx-frame-l" stroke="var(--line)" stroke-width="1"><line x1="45" y1="238" x2="711" y2="238"/></g>
+<g class="hkx-xaxis" fill="var(--text-2)" font-size="11" dominant-baseline="hanging"><text x="75.3" text-anchor="middle" y="243">1M</text><text x="196.4" text-anchor="middle" y="243">6M</text><text x="317.5" text-anchor="middle" y="243">2Y</text><text x="438.5" text-anchor="middle" y="243">5Y</text><text x="559.6" text-anchor="middle" y="243">10Y</text><text x="680.7" text-anchor="middle" y="243">30Y</text></g>
+<g class="hkx-xtick" stroke="var(--line)" stroke-width="1"><line x1="75.3" y1="238" x2="75.3" y2="241"/><line x1="196.4" y1="238" x2="196.4" y2="241"/><line x1="317.5" y1="238" x2="317.5" y2="241"/><line x1="438.5" y1="238" x2="438.5" y2="241"/><line x1="559.6" y1="238" x2="559.6" y2="241"/><line x1="680.7" y1="238" x2="680.7" y2="241"/></g>
+<g class="hkx-tag"><rect x="714" y="44.5" width="41" height="16" rx="3" fill="var(--hkx-short)"/><text x="718" y="52.5" fill="var(--bg)" font-size="11" dominant-baseline="middle">4.71%</text></g>
+</svg>
+</div></div></div>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Source: sample, frozen from app/samples/data.ts · 靜態示例 static HTML + CSS, no script</div></footer>
+      </section>
+      <section class="hkx-card" aria-labelledby="hkx-h-lay-wire" data-panel="lay-wire">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-lay-wire">新聞 Wire<span class="hkx-card-sub">n1 · 14 items</span></h2><div class="hkx-chips"><span class="hkx-chip hkx-chip-src" data-group="A" title="連動 Link group A">連動 Link A</span></div></header>
+        <div class="hkx-controls"></div>
+        <div class="hkx-card-b">
+<div class="hkx-table-wrap" role="region" tabindex="0" aria-label="Wire"><table class="hkx-table"><caption class="hkx-sr">Wire</caption>
+<thead><tr><th scope="col">Time</th><th scope="col">Instrument</th><th scope="col">Headline</th><th scope="col">Provider</th></tr></thead>
+<tbody>
+<tr><td class="hkx-num">20:58</td><td><b>ES1!</b></td><td>S&amp;P futures hold +0.4 pts into the close as breadth narrows</td><td>Wire A</td></tr>
+<tr><td class="hkx-num">20:51</td><td><b>US10Y</b></td><td>Treasury 10-year yield edges up 2.1 bps after auction tail</td><td>Wire B</td></tr>
+<tr><td class="hkx-num">20:44</td><td><b>CL1!</b></td><td>Crude extends loss as inventories build for a third week</td><td>Wire A</td></tr>
+<tr><td class="hkx-num">20:37</td><td><b>NQ1!</b></td><td>Semiconductor index leads Nasdaq futures higher late session</td><td>Wire C</td></tr>
+<tr><td class="hkx-num">20:30</td><td><b>DXY</b></td><td>Dollar index steady near session high; yen weakens past 156</td><td>Wire B</td></tr>
+<tr><td class="hkx-num">20:22</td><td><b>GC1!</b></td><td>Gold slips 6.2 pts as real yields firm</td><td>Wire A</td></tr>
+<tr><td class="hkx-num">20:15</td><td><b>VIX</b></td><td>Volatility index falls below 17 for the first time this week</td><td>Wire C</td></tr>
+<tr><td class="hkx-num">20:03</td><td><b>HG1!</b></td><td>Copper flat; traders await China industrial data</td><td>Wire B</td></tr>
+<tr><td class="hkx-num">19:56</td><td><b>BTC</b></td><td>Bitcoin futures basis widens to 11% annualised</td><td>Wire A</td></tr>
+<tr><td class="hkx-num">19:41</td><td><b>RTY1!</b></td><td>Small caps lag as two-year yield holds above 4.2%</td><td>Wire C</td></tr>
+<tr><td class="hkx-num">19:30</td><td><b>US02Y</b></td><td>Fed funds futures price 18 bps of cuts by March</td><td>Wire B</td></tr>
+<tr><td class="hkx-num">19:12</td><td><b>YM1!</b></td><td>Dow futures trade 120 pts off the high on index rebalance flows</td><td>Wire A</td></tr>
+<tr><td class="hkx-num">18:58</td><td><b>EURUSD</b></td><td>Euro holds 1.047 support after ECB speakers</td><td>Wire C</td></tr>
+<tr><td class="hkx-num">18:40</td><td><b>HYG</b></td><td>High-yield spreads tighten 4 bps; new issue calendar light</td><td>Wire B</td></tr>
+</tbody>
+</table></div>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Source: sample, frozen from app/samples/data.ts · 靜態示例 static HTML + CSS, no script</div></footer>
+      </section>
+        </div>
+        <div class="hkx-col">
+      <section class="hkx-card" aria-labelledby="hkx-h-layouts" data-panel="layouts">
+        <header class="hkx-card-h"><h2 class="hkx-card-t" id="hkx-h-layouts">版面 Layouts<span class="hkx-card-sub">5 presets · vault</span></h2><div class="hkx-chips"></div></header>
+        <div class="hkx-controls"><div class="hkx-seg hkx-seg-g" role="group" aria-label="Preset"><button type="button" class="hkx-seg-b" title="monitor-2x2" aria-pressed="false"><svg class="hkx-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.0" y="1.0" width="10.0" height="10.0" rx="1"/><rect x="13.0" y="1.0" width="10.0" height="10.0" rx="1"/><rect x="1.0" y="13.0" width="10.0" height="10.0" rx="1"/><rect x="13.0" y="13.0" width="10.0" height="10.0" rx="1"/></svg>monitor-2x2</button><button type="button" class="hkx-seg-b" title="screener-chart" aria-pressed="false"><svg class="hkx-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.0" y="1.0" width="12.4" height="22.0" rx="1"/><rect x="15.4" y="1.0" width="7.6" height="22.0" rx="1"/></svg>screener-chart</button><button type="button" class="hkx-seg-b" title="chart-deep" aria-pressed="false"><svg class="hkx-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.0" y="1.0" width="22.0" height="22.0" rx="1"/></svg>chart-deep</button><button type="button" class="hkx-seg-b" title="chart-2x2" aria-pressed="false"><svg class="hkx-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.0" y="1.0" width="10.0" height="10.0" rx="1"/><rect x="13.0" y="1.0" width="10.0" height="10.0" rx="1"/><rect x="1.0" y="13.0" width="10.0" height="10.0" rx="1"/><rect x="13.0" y="13.0" width="10.0" height="10.0" rx="1"/></svg>chart-2x2</button><button type="button" class="hkx-seg-b" title="macro-board" aria-pressed="true"><svg class="hkx-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.0" y="1.0" width="10.0" height="12.4" rx="1"/><rect x="13.0" y="1.0" width="10.0" height="12.4" rx="1"/><rect x="1.0" y="15.4" width="22.0" height="7.6" rx="1"/></svg>macro-board</button></div></div>
+        <div class="hkx-card-b">
+<details class="hkx-dt" open><summary>Saved layouts (2 rows)</summary><div class="hkx-table-wrap" role="region" tabindex="0" aria-label="Saved layouts"><table class="hkx-table"><caption class="hkx-sr">Saved layouts</caption>
+<thead><tr><th scope="col">Key</th><th scope="col" class="hkx-num">Panes</th><th scope="col">Tag</th></tr></thead>
+<tbody>
+<tr><td><code>layout:asia-open</code></td><td class="hkx-num">4</td><td>saved</td></tr>
+<tr><td><code>layout:macro-board</code></td><td class="hkx-num">3</td><td><span class="hkx-chip">layout:last</span></td></tr>
+</tbody>
+</table></div></details>
+<div class="hkx-h3">serializeLayout · v2</div>
+<pre class="hkx-cli hkx-json">{
+ &quot;v&quot;: 2,
+ &quot;id&quot;: &quot;macro-board&quot;,
+ &quot;name&quot;: &quot;Macro board&quot;,
+ &quot;root&quot;: {
+  &quot;type&quot;: &quot;split&quot;,
+  &quot;dir&quot;: &quot;col&quot;,
+  &quot;sizes&quot;: [
+   0.6,
+   0.4
+  ],
+  &quot;children&quot;: [
+   {
+    &quot;type&quot;: &quot;split&quot;,
+    &quot;dir&quot;: &quot;row&quot;,
+    &quot;sizes&quot;: [
+     0.5,
+     0.5
+    ],
+    &quot;children&quot;: [
+     {
+      &quot;type&quot;: &quot;pane&quot;,
+      &quot;id&quot;: &quot;m1&quot;,
+      &quot;kind&quot;: &quot;matrix&quot;,
+      &quot;group&quot;: &quot;A&quot;,
+      &quot;props&quot;: {}
+     },
+     {
+      &quot;type&quot;: &quot;pane&quot;,
+      &quot;id&quot;: &quot;y1&quot;,
+      &quot;kind&quot;: &quot;yield&quot;,
+      &quot;group&quot;: &quot;B&quot;,
+      &quot;props&quot;: {}
+     }
+    ]
+   },
+   {
+    &quot;type&quot;: &quot;pane&quot;,
+    &quot;id&quot;: &quot;n1&quot;,
+    &quot;kind&quot;: &quot;wire&quot;,
+    &quot;group&quot;: &quot;A&quot;,
+    &quot;props&quot;: {}
+   }
+  ]
+ },
+ &quot;active&quot;: &quot;m1&quot;
+}</pre>
+        </div>
+        <footer class="hkx-card-f"><div class="hkx-muted hkx-foot-s">Source: sample, frozen from app/samples/data.ts · 靜態示例 static HTML + CSS, no script</div></footer>
+      </section>
+        </div>
+      </div>
+    </div></div>
+  </div></div></main>
+</body>
+</html>

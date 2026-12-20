@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-density="dense">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Layouts · Tao Coalesco v2 sample</title>
+  <link rel="stylesheet" href="../../src/styles/tokens.css">
+  <link rel="stylesheet" href="../../src/styles/base.css">
+  <link rel="stylesheet" href="../../src/styles/components.css">
+  <link rel="stylesheet" href="./samples.css">
+  <script type="module" src="./layouts.js"></script>
+</head>
+<!-- v2 sample: the five presets as 24px glyphs, a MemoryVault save/load round trip through serializeLayout/parseLayout. -->
+<body data-tc-sample="layouts">
+  <tc-shell data-rail="open" data-drawer="open">
+    <tc-top-bar data-area="topbar">
+      <a class="sp-brand" href="./index.html" title="All samples">Tao Coalesco</a>
+      <span class="sp-sep" aria-hidden="true"></span>
+      <form class="ui-switch" method="get" action="../ui-switch.html" target="_top" data-ui-current="a">
+  <label class="ui-switch-l" for="ui-switch">UI</label>
+  <select class="ui-switch-s" id="ui-switch" name="to" autocomplete="off">
+    <option value="samples/layouts.html" data-ui="a" selected>A 風格 Style A</option>
+    <option value="hybrid-b/index.html" data-ui="hb">混合 B Hybrid B-core</option>
+    <option value="report/index.html" data-ui="report">報告 Report</option>
+  </select>
+  <button class="ui-switch-go" type="submit">Go</button>
+</form>
+      <span class="tc-top-bar__symbol mono" id="sp-symbol">ES1!</span>
+      <span class="sp-symbol-detail mono" id="sp-symbol-detail"></span>
+      <tc-freshness id="sp-fresh"></tc-freshness>
+      <span class="tc-top-bar__spacer"></span>
+      <span class="sp-top-meta">Layout <b class="mono" id="sp-layout">macro-board</b></span>
+      <span class="sp-top-meta">Active <b class="mono" id="sp-active">m1</b></span>
+      <button class="sp-cmdk" id="sp-palette-btn" type="button" title="Command palette (⌘K or /)"><span>Ticker, view, layout or command</span><kbd>⌘K</kbd></button>
+    </tc-top-bar>
+
+    <nav data-area="rail" aria-label="Tools">
+      <button class="tc-rail__btn" type="button" title="Crosshair (Space locks)">⌖</button>
+      <button class="tc-rail__btn" type="button" title="Trend line">╱</button>
+      <button class="tc-rail__btn" type="button" title="Key level (Alt+H)">△</button>
+      <button class="tc-rail__btn" type="button" title="Layouts (@ in the palette)">⊞</button>
+      <button class="tc-rail__btn" type="button" title="Toggle drawer (])" id="sp-drawer-toggle">⇥</button>
+      <button class="tc-rail__btn" type="button" title="Collapse rail ([)" id="sp-rail-toggle">‹</button>
+    </nav>
+
+    <main data-area="main">
+      <tc-workspace id="sp-ws" data-density="dense"></tc-workspace>
+    </main>
+
+    <aside data-area="drawer" id="sp-drawer" aria-label="Layouts">
+      <div id="sp-audit"></div>
+      <section class="sp-drawer__sec" aria-labelledby="sp-h-presets">
+        <h3 class="sp-drawer__h" id="sp-h-presets">Presets</h3>
+        <div class="sp-glyphs" id="sp-presets" role="group" aria-label="Layout presets"></div>
+      </section>
+      <section class="sp-drawer__sec" aria-labelledby="sp-h-save">
+        <h3 class="sp-drawer__h" id="sp-h-save">Saved layouts · MemoryVault</h3>
+        <form class="sp-form" id="sp-save-form">
+          <input class="sp-input" id="sp-save-name" name="name" value="my-board" aria-label="Layout name" spellcheck="false" autocomplete="off">
+          <button class="tc-btn" type="submit">Save</button>
+        </form>
+        <ul class="sp-saved" id="sp-saved"></ul>
+        <p class="sp-check" id="sp-roundtrip"></p>
+      </section>
+      <section class="sp-drawer__sec" aria-labelledby="sp-h-json">
+        <h3 class="sp-drawer__h" id="sp-h-json">serializeLayout(layout)</h3>
+        <pre class="sp-json" id="sp-json"></pre>
+      </section>
+      <section class="sp-drawer__sec" aria-labelledby="sp-h-log">
+        <h3 class="sp-drawer__h" id="sp-h-log">Events</h3>
+        <ol class="sp-log mono" id="sp-log"></ol>
+      </section>
+    </aside>
+
+    <tc-status-strip data-area="status" session="RTH · Closed">
+      <div data-region="horizon" class="sp-horizon"><span>Drag a 1px splitter to resize · double-click resets · the JSON follows · synthetic sample data</span></div>
+    </tc-status-strip>
+  </tc-shell>
+</body>
+</html>

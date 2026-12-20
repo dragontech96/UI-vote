@@ -1,0 +1,691 @@
+/*
+ * Sample-page styles (app/samples/**). Loaded after tokens.css, base.css and components.css.
+ * Colours only through var(--token); radii ≤ 6px; the only transition is var(--motion-chrome).
+ * Directional colour stays in base.css (.delta) and in canvas candles; nothing here uses it.
+ */
+
+/* ── Shell bits: brand, symbol readout, ⌘K launcher, top-bar meta ── */
+.sp-brand {
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sp-brand:hover {
+  color: var(--text-primary);
+}
+
+.sp-sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  background: var(--border-hairline);
+}
+
+.sp-symbol-detail {
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.sp-hero {
+  font-family: var(--font-mono);
+  font-size: var(--text-hero-price);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+  color: var(--text-primary);
+  min-width: 9ch;
+  text-align: right;
+}
+
+.sp-hero-delta {
+  min-width: 15ch;
+  font-size: var(--text-hud);
+  white-space: nowrap;
+}
+
+.sp-top-meta {
+  color: var(--text-tertiary);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.sp-top-meta b {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.sp-cmdk {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+  min-width: 260px;
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  cursor: pointer;
+  transition: border-color var(--motion-chrome) var(--ease-chrome);
+}
+
+.sp-cmdk:hover {
+  border-color: var(--border-input);
+}
+
+.sp-cmdk span {
+  flex: 1;
+  text-align: left;
+}
+
+.sp-kbd,
+.sp-cmdk kbd {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-4);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-unit);
+}
+
+.sp-horizon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-tertiary);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+/* ── Pane bodies ── */
+.sp-fill {
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-fill > tc-table {
+  flex: 1;
+  min-height: 0;
+}
+
+.sp-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-grow {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.sp-grow > tc-table {
+  height: 100%;
+}
+
+.sp-chart {
+  overflow: hidden;
+  background: var(--surface-0);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sp-tf-chips {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* Event-mark tooltip in the volume margin (raised surface: secondary text only). */
+.sp-mark-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  padding: 2px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-5);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-axis);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Correlation matrix host + heat legend ── */
+.sp-matrix-host {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-0);
+}
+
+.sp-matrix-host > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.sp-heat-legend {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 var(--cell-pad-x);
+  border-top: var(--hairline-w) solid var(--border-hairline);
+  color: var(--text-tertiary);
+  font-size: var(--text-unit);
+}
+
+.sp-heat-legend > span:first-child {
+  margin-right: 4px;
+}
+
+.sp-heat-swatch {
+  width: 18px;
+  height: 8px;
+}
+
+.sp-heat-0 { background: var(--heat-0); }
+.sp-heat-1 { background: var(--heat-1); }
+.sp-heat-2 { background: var(--heat-2); }
+.sp-heat-3 { background: var(--heat-3); }
+.sp-heat-4 { background: var(--heat-4); }
+.sp-heat-5 { background: var(--heat-5); }
+
+.sp-heat-legend__note {
+  margin-left: auto;
+  font-family: var(--font-sans);
+}
+
+/* ── Screener: 3-tier header over the virtualised table ── */
+.sp-tiers {
+  flex: none;
+  background: var(--surface-2);
+  border-bottom: var(--hairline-w) solid var(--border-strong);
+}
+
+.sp-tier {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: calc(var(--chip-h) + 6px);
+  padding: 0 var(--cell-pad-x);
+}
+
+.sp-tier + .sp-tier {
+  border-top: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-tier__label {
+  flex: none;
+  width: 7ch;
+  color: var(--text-tertiary);
+  font-size: var(--text-meta);
+}
+
+.sp-tier__meta {
+  margin-left: auto;
+  color: var(--text-tertiary);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+/* ── Wire filter bar ── */
+.sp-filterbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: calc(var(--chip-h) + 4px);
+  padding: 0 var(--cell-pad-x);
+  background: var(--surface-2);
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.sp-filterbar__clear {
+  height: calc(var(--chip-h) - 4px);
+  margin-left: auto;
+}
+
+/* ── Drawer: sections, event log, keys, metrics card ── */
+.sp-drawer__sec {
+  padding: 8px 12px 12px;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-drawer__h {
+  margin: 0 0 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+
+.sp-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: var(--text-axis);
+  line-height: 18px;
+}
+
+.sp-log li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-keys {
+  display: grid;
+  grid-template-columns: 11ch 1fr;
+  gap: 2px 8px;
+  margin: 0;
+  font-size: var(--text-meta);
+}
+
+.sp-keys dt {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.sp-keys dd {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.sp-metrics {
+  font-size: var(--text-base);
+}
+
+.sp-metrics__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-metrics__sym {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sp-metrics__tf {
+  color: var(--text-tertiary);
+  font-size: var(--text-meta);
+}
+
+.sp-metrics__block {
+  padding: 6px 12px 8px;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-metrics__h {
+  margin: 2px 0 4px;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.sp-metrics__row {
+  display: flex;
+  align-items: baseline;
+  height: 22px;
+}
+
+.sp-metrics__k {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+.sp-metrics__v {
+  min-width: 11ch;
+  color: var(--text-primary);
+}
+
+.sp-metrics__row .unit {
+  width: 3ch;
+}
+
+.sp-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+  font-size: var(--text-meta);
+}
+
+.sp-alert__text {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+/* ── Layouts page: preset glyphs (24px), saved list, JSON preview ── */
+.sp-glyphs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sp-glyph {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 88px;
+  padding: 6px 4px 4px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: var(--text-unit);
+  cursor: pointer;
+  transition: border-color var(--motion-chrome) var(--ease-chrome);
+}
+
+.sp-glyph:hover {
+  border-color: var(--border-input);
+}
+
+.sp-glyph[aria-pressed="true"] {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+}
+
+.sp-glyph svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+.sp-glyph rect {
+  fill: var(--surface-3);
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.sp-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sp-input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+
+.sp-json {
+  max-height: 210px;
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  overflow: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-unit);
+  line-height: 14px;
+  white-space: pre;
+}
+
+.sp-check {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.sp-check b {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.sp-saved {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-meta);
+}
+
+.sp-saved li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 24px;
+  color: var(--text-secondary);
+}
+
+.sp-saved li .mono {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+/* ── In-page audit panel (?audit=1) ── */
+.sp-audit {
+  padding: 8px 12px;
+  border-bottom: var(--hairline-w) solid var(--border-strong);
+}
+
+.sp-audit__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-axis);
+}
+
+.sp-audit__list li {
+  display: grid;
+  grid-template-columns: 5ch 1fr;
+  gap: 0 6px;
+  padding: 3px 0;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-audit__verdict {
+  color: var(--text-secondary);
+}
+
+.sp-audit__list li[data-pass="false"] .sp-audit__verdict {
+  color: var(--accent-yellow);
+}
+
+.sp-audit__id {
+  color: var(--text-primary);
+}
+
+.sp-audit__detail {
+  grid-column: 2;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ── index.html (the only page whose content scrolls, inside its own container) ── */
+.sp-index {
+  height: 100vh;
+  overflow: auto;
+  background: var(--surface-1);
+}
+
+.sp-index__inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+}
+
+.sp-index h1 {
+  margin: 0 0 4px;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sp-index__lede {
+  max-width: 68ch;
+  margin: 0 0 24px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sp-index__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-index__list li {
+  display: grid;
+  grid-template-columns: 16ch 1fr;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+}
+
+.sp-index__list a {
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.sp-index__list a:hover {
+  text-decoration: underline;
+}
+
+.sp-index__what {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.sp-index__proves {
+  grid-column: 2;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.sp-index__meta {
+  margin: 24px 0 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sp-index code {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ── UI switcher (plan ui-switch-r2-FINAL §2.4): form.ui-switch → ../ui-switch.html. No transitions, no tc-* selector. ── */
+.ui-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.ui-switch-l {
+  color: var(--text-tertiary);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.ui-switch select,
+.ui-switch button {
+  height: 24px;
+  font: inherit;
+  font-size: var(--text-meta);
+  color: var(--text-primary);
+  background: var(--surface-3);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.ui-switch select {
+  padding: 0 22px 0 6px;
+  max-width: 240px;
+}
+
+.ui-switch button {
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.ui-switch select:hover,
+.ui-switch button:hover {
+  border-color: var(--border-input);
+}
+
+.ui-switch select:focus-visible,
+.ui-switch button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 1px;
+}
+
+.sp-index .ui-switch {
+  margin: 0 0 16px;
+}
+
+/* ── short-selling.html (Style A 大市沽空): KPI deltas in the short-selling hues, never --dir-*; provenance list ── */
+.sp-ss-delta[data-dir="up"] {
+  color: var(--series-2);
+}
+
+.sp-ss-delta[data-dir="down"],
+.sp-ss-delta[data-dir="flat"] {
+  color: var(--series-1);
+}
+
+.sp-ss-date {
+  padding: 8px 12px 0;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.sp-ss-prov {
+  margin: 0;
+  padding: 0 0 0 16px;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+
+.sp-ss-prov li {
+  margin: 2px 0;
+}
+
+.sp-ss-prov code {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-cmdk,
+  .sp-glyph {
+    transition-duration: 0ms;
+  }
+}

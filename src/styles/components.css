@@ -1,0 +1,1196 @@
+/*
+ * Every tc-* component rule. Load after tokens.css and base.css.
+ *
+ * Contract (checked by audit-static):
+ * - Colours only through var(--token). No literals.
+ * - Neutral chrome (DESIGN §4): shell, bars, panes, headers, tables and buttons are grey. A
+ *   non-grey pixel traces to one semantic token: cyan = you are here (focus ring, selection, sort
+ *   arrow, active pane outline), yellow = threshold/alert/armed, --link-* = link membership (with
+ *   its letter), --status-* = 6px dots, --heat-* = matrix cells.
+ * - Single-holder cues only through [data-active-pane] and [data-armed] (FocusRegistry).
+ * - Directional colour is not used here at all: delta cells get it from base.css (.delta[data-dir]),
+ *   candles get it from canvas painters.
+ * - Paddings and heights read the density variables (--row-h, --pad, --cell-pad-x, …), so one
+ *   tree serves dense, chart and review; radii come from --radius-* (nothing above 6px).
+ * - Chrome transitions use var(--motion-chrome) var(--ease-chrome); live data never transitions;
+ *   no animations; nothing is position:fixed full-screen.
+ */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ── Shared bits ── */
+.tc-anchor {
+  position: relative;
+}
+
+.tc-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+.tc-btn {
+  display: inline-flex;
+  align-items: center;
+  height: var(--chip-h);
+  padding: 0 10px;
+  border: var(--hairline-w) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-4);
+  color: var(--text-primary);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--motion-chrome) var(--ease-chrome);
+}
+
+.tc-btn:hover {
+  background: var(--surface-5);
+}
+
+.tc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.tc-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+.tc-crosshair {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── <tc-shell>: fixed 100vh grid frame; chrome sizes are density-independent ── */
+tc-shell {
+  --tc-rail: var(--rail-w);
+  --tc-drawer: var(--drawer-w);
+  display: grid;
+  grid-template-columns: var(--tc-rail) minmax(0, 1fr) var(--tc-drawer);
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--status-h);
+  grid-template-areas:
+    "topbar topbar topbar"
+    "rail main drawer"
+    "status status status";
+  height: 100vh;
+  overflow: hidden;
+  background: var(--surface-1);
+  transition: grid-template-columns var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-shell[data-rail="collapsed"] {
+  --tc-rail: 0px;
+}
+
+tc-shell[data-drawer="collapsed"] {
+  --tc-drawer: 0px;
+}
+
+tc-shell > [data-area="topbar"] {
+  grid-area: topbar;
+}
+
+tc-shell > [data-area="rail"] {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--pad) 0;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-right: var(--hairline-w) solid var(--border-hairline);
+}
+
+tc-shell > [data-area="main"] {
+  grid-area: main;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface-1);
+}
+
+tc-shell > [data-area="drawer"] {
+  grid-area: drawer;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface-2);
+  border-left: var(--hairline-w) solid var(--border-hairline);
+}
+
+tc-shell[data-rail="collapsed"] > [data-area="rail"],
+tc-shell[data-drawer="collapsed"] > [data-area="drawer"] {
+  visibility: hidden;
+}
+
+tc-shell > [data-area="status"] {
+  grid-area: status;
+}
+
+/* Rail icon buttons (18px glyphs, tooltips carry hotkey hints). */
+.tc-rail__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--rail-w) - 12px);
+  height: calc(var(--rail-w) - 12px);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color var(--motion-chrome) var(--ease-chrome), color var(--motion-chrome) var(--ease-chrome);
+}
+
+.tc-rail__btn:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+/* ── <tc-top-bar> ── */
+tc-top-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--pad);
+  min-width: 0;
+  height: var(--topbar-h);
+  padding: 0 var(--pad);
+  background: var(--surface-2);
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+  font-size: var(--text-meta);
+  color: var(--text-secondary);
+}
+
+.tc-top-bar__spacer {
+  flex: 1;
+}
+
+.tc-top-bar__symbol {
+  color: var(--text-primary);
+  font-size: var(--text-title-sm);
+  font-weight: 600;
+}
+
+.tc-top-bar__label {
+  color: var(--text-tertiary);
+}
+
+/* ── <tc-status-strip> ── */
+tc-status-strip {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--pad);
+  height: var(--status-h);
+  padding: 0 var(--pad);
+  background: var(--surface-1);
+  border-top: var(--hairline-w) solid var(--border-hairline);
+  font-size: var(--text-meta);
+  color: var(--text-secondary);
+}
+
+tc-status-strip > [data-region] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tc-status-strip__spacer {
+  flex: 1;
+}
+
+.tc-status-strip__clock {
+  min-width: 8ch;
+}
+
+.tc-status-strip__session {
+  color: var(--text-tertiary);
+}
+
+/* ── <tc-progress-pill>: hidden ≤ 150ms; 20px, surface-4, 2px cyan determinate track ── */
+tc-progress-pill {
+  position: relative;
+  display: inline-flex;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-progress-pill[data-show="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tc-progress-pill__body {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  max-width: 48ch;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-4);
+  color: var(--text-primary);
+  font-size: var(--text-meta);
+  cursor: default;
+}
+
+.tc-progress-pill__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.tc-progress-pill__count {
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-5);
+  color: var(--text-secondary);
+}
+
+.tc-progress-pill__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-cyan);
+  transform-origin: left center;
+}
+
+.tc-progress-pill__btn {
+  height: 16px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.tc-progress-pill__btn:hover {
+  background: var(--surface-5);
+  color: var(--text-primary);
+}
+
+.tc-progress-pill__retry {
+  color: var(--accent-cyan);
+}
+
+tc-progress-pill[data-state="failed"] .tc-dot {
+  background: var(--status-bad);
+}
+
+.tc-progress-pill__list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  min-width: 24ch;
+  margin: 0;
+  padding: 4px 8px;
+  list-style: none;
+  background: var(--surface-3);
+  border: var(--hairline-w) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-align: left;
+}
+
+/* ── <tc-freshness>: dot colour by state, status aliases only ── */
+tc-freshness {
+  display: inline-flex;
+}
+
+.tc-freshness__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: calc(var(--chip-h) - 4px);
+  padding: 0 8px;
+  border: var(--hairline-w) solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  cursor: pointer;
+  transition: background-color var(--motion-chrome) var(--ease-chrome);
+}
+
+.tc-freshness__btn:hover {
+  background: var(--surface-3);
+}
+
+.tc-freshness__label {
+  min-width: 6ch;
+  text-align: left;
+}
+
+tc-freshness[data-state="fresh"] .tc-dot {
+  background: var(--status-ok);
+}
+
+tc-freshness[data-state="aging"] .tc-dot {
+  background: var(--status-warn);
+}
+
+tc-freshness[data-state="stale"] .tc-dot {
+  background: var(--status-bad);
+}
+
+tc-freshness[data-state="offline"] .tc-dot {
+  background: var(--text-tertiary);
+}
+
+/* ── <tc-popover>: non-blocking, anchored, surface-3 ── */
+tc-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  min-width: 260px;
+  padding: var(--pad);
+  border: var(--hairline-w) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-size: var(--text-meta);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--motion-chrome) var(--ease-chrome), visibility var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-popover[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+tc-popover[placement="above"] {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.tc-popover__title {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.tc-popover__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.tc-popover__key {
+  color: var(--text-secondary);
+}
+
+.tc-popover__hash {
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-popover__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* ── <tc-chip>: neutral at rest, cyan when selected, never gold ── */
+tc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--chip-h);
+  padding: 0 10px;
+  border: var(--hairline-w) solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--motion-chrome) var(--ease-chrome),
+    border-color var(--motion-chrome) var(--ease-chrome),
+    color var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-chip:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+tc-chip[selected] {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-tint);
+  color: var(--accent-cyan);
+}
+
+tc-chip[disabled] {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+/* ── <tc-table>: windowed rows of --row-h, sticky header + first column ── */
+tc-table {
+  display: block;
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  font-size: var(--text-base);
+}
+
+.tc-table__scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.tc-table__grid {
+  width: max-content;
+  min-width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+tc-table th,
+tc-table td {
+  height: var(--row-h);
+  padding: 0 var(--cell-pad-x);
+  overflow: hidden;
+  border-bottom: var(--hairline-w) solid var(--border-hairline);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-weight: 400;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+tc-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+tc-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+tc-table thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+
+tc-table .num {
+  text-align: right;
+}
+
+tc-table tbody tr:hover > * {
+  background: var(--surface-3);
+}
+
+tc-table tbody tr[aria-selected="true"] > * {
+  background: linear-gradient(var(--accent-cyan-tint), var(--accent-cyan-tint)), var(--surface-1);
+}
+
+tc-table td.tc-table__pad {
+  height: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tc-table__sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+tc-table th.num .tc-table__sort {
+  justify-content: flex-end;
+}
+
+.tc-table__arrow {
+  min-width: 1ch;
+  color: var(--accent-cyan);
+}
+
+.tc-table__count {
+  margin-left: 6px;
+  color: var(--text-tertiary);
+}
+
+/* ── Scanner layout (app/exemplars/scanner.ts): three chip tiers over a table that fills the rest ── */
+.tc-scanner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+}
+
+.tc-scanner__table {
+  flex: 1;
+  min-height: 0;
+  border: var(--hairline-w) solid var(--border-hairline);
+}
+
+/* ── <tc-pane>: square, no outer border in dense (the gap is the divider), hairline in chart/review ── */
+tc-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: var(--radius-none);
+  background: var(--surface-0);
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+}
+
+tc-pane[data-density="chart"],
+tc-pane[data-density="review"] {
+  border: var(--hairline-w) solid var(--border-hairline);
+}
+
+/* Header: [link badge] [title] [kind] … [controls] [density] [⋯]. The bottom rule shows the
+   pane's link colour for --motion-chrome when a linked update arrives (data-link-flash). */
+.tc-pane__header {
+  --tc-pane-rule: var(--border-hairline);
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: var(--pane-header-h);
+  padding: 0 var(--pad);
+  border-bottom: var(--hairline-w) solid var(--tc-pane-rule);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  transition: border-color var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-pane[data-link-flash][group="A"] > .tc-pane__header {
+  --tc-pane-rule: var(--link-a);
+}
+
+tc-pane[data-link-flash][group="B"] > .tc-pane__header {
+  --tc-pane-rule: var(--link-b);
+}
+
+tc-pane[data-link-flash][group="C"] > .tc-pane__header {
+  --tc-pane-rule: var(--link-c);
+}
+
+tc-pane[data-link-flash][group="D"] > .tc-pane__header {
+  --tc-pane-rule: var(--link-d);
+}
+
+.tc-pane__title {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+tc-pane[data-active-pane] > .tc-pane__header .tc-pane__title {
+  color: var(--text-primary);
+}
+
+.tc-pane__kind {
+  flex: none;
+  color: var(--text-tertiary);
+}
+
+.tc-pane__controls {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.tc-pane__controls tc-chip {
+  height: calc(var(--pane-header-h) - 6px);
+  padding: 0 6px;
+}
+
+.tc-pane__density,
+.tc-pane__menu {
+  flex: none;
+  height: calc(var(--pane-header-h) - 6px);
+  padding: 0 6px;
+  border: var(--hairline-w) solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--motion-chrome) var(--ease-chrome);
+}
+
+.tc-pane__menu {
+  border-color: transparent;
+}
+
+.tc-pane__density:hover,
+.tc-pane__menu:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+.tc-pane__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Only review panes scroll internally (DESIGN §6). */
+tc-pane[data-density="review"] > .tc-pane__body {
+  overflow: auto;
+}
+
+/* ── <tc-link-badge>: 18×18, dot + letter, never colour alone ── */
+tc-link-badge {
+  --tc-link: var(--border-strong);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 2px;
+  border: var(--hairline-w) solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-size: var(--text-unit);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-link-badge[group="A"] {
+  --tc-link: var(--link-a);
+}
+
+tc-link-badge[group="B"] {
+  --tc-link: var(--link-b);
+}
+
+tc-link-badge[group="C"] {
+  --tc-link: var(--link-c);
+}
+
+tc-link-badge[group="D"] {
+  --tc-link: var(--link-d);
+}
+
+.tc-link-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tc-link);
+}
+
+tc-link-badge:not([group]) .tc-link-badge__letter {
+  color: var(--text-secondary);
+}
+
+/* ── <tc-workspace>: nested flex splits; the splitter is the pane gap ── */
+tc-workspace {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+.tc-ws__split {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tc-ws__split[data-dir="row"] {
+  flex-direction: row;
+}
+
+.tc-ws__split[data-dir="col"] {
+  flex-direction: column;
+}
+
+/* ── <tc-splitter>: a --pane-gap hairline (1px dense) with a 6px hit zone; double-click = equal ── */
+tc-splitter {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  background: var(--surface-1);
+  transition: background-color var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-splitter[dir="row"] {
+  width: var(--pane-gap);
+  cursor: col-resize;
+}
+
+tc-splitter[dir="col"] {
+  height: var(--pane-gap);
+  cursor: row-resize;
+}
+
+tc-splitter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+tc-splitter[dir="row"]::before {
+  right: calc(var(--pane-gap) / 2 - 3px);
+  left: calc(var(--pane-gap) / 2 - 3px);
+}
+
+tc-splitter[dir="col"]::before {
+  top: calc(var(--pane-gap) / 2 - 3px);
+  bottom: calc(var(--pane-gap) / 2 - 3px);
+}
+
+tc-splitter:hover,
+tc-splitter[data-dragging] {
+  background: var(--border-strong);
+}
+
+/* ── <tc-hud>: borderless 2-line legend, 8px inset, fixed ch fields ── */
+tc-hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  color: var(--text-secondary);
+  font-size: var(--text-hud);
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.tc-hud__line,
+.tc-hud__row2 {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.tc-hud__symbol {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tc-hud__k {
+  margin-left: 6px;
+  color: var(--text-tertiary);
+}
+
+.tc-hud__v {
+  display: inline-block;
+  min-width: 9ch;
+  color: var(--text-primary);
+}
+
+.tc-hud__delta {
+  display: inline-block;
+  min-width: 8ch;
+  margin-left: 8px;
+}
+
+.tc-hud__pct {
+  display: inline-block;
+  min-width: 9ch;
+}
+
+.tc-hud__sep {
+  color: var(--text-disabled);
+}
+
+.tc-hud__chevron {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-tertiary);
+  font-size: var(--text-hud);
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform var(--motion-chrome) var(--ease-chrome);
+}
+
+tc-hud[data-collapsed] .tc-hud__chevron {
+  transform: rotate(-90deg);
+}
+
+tc-hud[data-collapsed] .tc-hud__line--2 {
+  display: none;
+}
+
+/* ── <tc-axis-tag>: last price (+ live countdown) or yellow key level ── */
+tc-axis-tag {
+  --tc-tag-row: 16px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--price-axis-min-w);
+  margin-top: calc(var(--tc-tag-row) / -2);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-axis);
+  line-height: var(--tc-tag-row);
+  pointer-events: none;
+}
+
+.tc-axis-tag__price,
+.tc-axis-tag__countdown {
+  height: var(--tc-tag-row);
+  padding: 0 4px;
+  text-align: right;
+}
+
+tc-axis-tag[variant="last"] .tc-axis-tag__price {
+  background: var(--surface-4);
+  color: var(--text-primary);
+}
+
+tc-axis-tag[variant="last"] .tc-axis-tag__countdown {
+  background: var(--surface-4);
+  color: var(--text-secondary);
+}
+
+/* The bar-close countdown exists only inside a live pane (tc-pane[data-live="true"]), not by density. */
+.tc-axis-tag__countdown {
+  display: none;
+}
+
+[data-live="true"] tc-axis-tag[data-countdown] .tc-axis-tag__countdown {
+  display: block;
+}
+
+tc-axis-tag[variant="key"] {
+  border-left: 2px solid var(--accent-yellow);
+}
+
+tc-axis-tag[variant="key"] .tc-axis-tag__price {
+  background: var(--accent-yellow-tint);
+  color: var(--accent-yellow);
+}
+
+/* ── <tc-ds-badge>: bottom-right beside the time axis ── */
+tc-ds-badge {
+  position: absolute;
+  right: calc(var(--price-axis-min-w) + 4px);
+  bottom: 2px;
+  z-index: 2;
+  padding: 0 2px;
+  color: var(--text-tertiary);
+  font-size: var(--text-axis);
+  line-height: 14px;
+}
+
+tc-ds-badge[data-escalate] {
+  color: var(--accent-yellow);
+}
+
+/* ── <tc-command-palette>: anchored under the top bar, centred; no backdrop, never dims ── */
+tc-command-palette {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  left: 50%;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  width: min(560px, 92vw);
+  overflow: hidden;
+  border: var(--hairline-w) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-5);
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  transform: translateX(-50%);
+}
+
+tc-command-palette[data-open="true"] {
+  display: flex;
+}
+
+.tc-command-palette__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin: 6px;
+  padding: 0 8px;
+  border: var(--hairline-w) solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+}
+
+.tc-command-palette__scope {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.tc-command-palette__buffer {
+  min-width: 6ch;
+  color: var(--text-primary);
+}
+
+.tc-command-palette__buffer::after {
+  content: "▏";
+  color: var(--accent-cyan);
+}
+
+.tc-command-palette__keys {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--text-unit);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-command-palette__list {
+  max-height: calc(10 * var(--row-h));
+  margin: 0;
+  padding: 0 0 6px;
+  overflow: hidden;
+  list-style: none;
+}
+
+.tc-command-palette__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--row-h);
+  padding: 0 var(--cell-pad-x) 0 12px;
+  cursor: pointer;
+}
+
+.tc-command-palette__list li[aria-selected="true"] {
+  background: var(--surface-4);
+}
+
+.tc-command-palette__glyph {
+  flex: none;
+  width: 2ch;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.tc-command-palette__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-command-palette__match {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tc-command-palette__hint {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.tc-command-palette__list .tc-command-palette__empty {
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+/* ── <tc-heat-matrix>: --heat-0…5 luminance ramp, sticky labels, cyan tint on the linked symbol ── */
+tc-heat-matrix {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface-0);
+  font-size: var(--text-meta);
+}
+
+.tc-heat-matrix__grid {
+  display: grid;
+  grid-template-columns: max-content repeat(var(--tc-cols, 1), minmax(6ch, 1fr));
+  gap: var(--hairline-w);
+  min-width: max-content;
+}
+
+.tc-heat-matrix__grid > * {
+  display: flex;
+  align-items: center;
+  height: var(--row-h);
+  padding: 0 var(--cell-pad-x);
+  white-space: nowrap;
+}
+
+.tc-heat-matrix__corner,
+.tc-heat-matrix__col,
+.tc-heat-matrix__row {
+  position: sticky;
+  z-index: 1;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.tc-heat-matrix__corner,
+.tc-heat-matrix__col {
+  top: 0;
+  justify-content: flex-end;
+}
+
+.tc-heat-matrix__row {
+  left: 0;
+}
+
+.tc-heat-matrix__corner {
+  left: 0;
+  z-index: 2;
+}
+
+.tc-heat-matrix__cell {
+  justify-content: flex-end;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.tc-heat-matrix__cell[data-heat="0"] {
+  background-color: var(--heat-0);
+}
+
+.tc-heat-matrix__cell[data-heat="1"] {
+  background-color: var(--heat-1);
+}
+
+.tc-heat-matrix__cell[data-heat="2"] {
+  background-color: var(--heat-2);
+}
+
+.tc-heat-matrix__cell[data-heat="3"] {
+  background-color: var(--heat-3);
+}
+
+.tc-heat-matrix__cell[data-heat="4"] {
+  background-color: var(--heat-4);
+}
+
+.tc-heat-matrix__cell[data-heat="5"] {
+  background-color: var(--heat-5);
+}
+
+.tc-heat-matrix__cell[data-highlight] {
+  background-image: linear-gradient(var(--accent-cyan-tint), var(--accent-cyan-tint));
+}
+
+.tc-heat-matrix__col[data-highlight],
+.tc-heat-matrix__row[data-highlight] {
+  color: var(--accent-cyan);
+}
+
+/* ── Single-holder cues (DESIGN §4), held in FocusRegistry and mirrored by focus-dom.ts.
+   Last in the file so they win over equal-specificity component rules (.tc-btn). ── */
+[data-active-pane] {
+  outline: 1px solid var(--border-active);
+  outline-offset: -1px;
+}
+
+/* Keyboard focus keeps the 2px cyan ring, also on the active pane. */
+[data-active-pane]:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 1px;
+}
+
+[data-armed] {
+  outline: 1px solid var(--accent-yellow);
+  background: var(--accent-yellow-tint);
+}
+
+/* ── Reduced motion: every chrome transition collapses to 0ms ── */
+@media (prefers-reduced-motion: reduce) {
+  tc-shell,
+  tc-chip,
+  tc-link-badge,
+  tc-splitter,
+  .tc-pane__header,
+  .tc-pane__density,
+  .tc-pane__menu,
+  tc-popover,
+  tc-progress-pill,
+  .tc-btn,
+  .tc-rail__btn,
+  .tc-freshness__btn,
+  .tc-hud__chevron {
+    transition-duration: 0ms;
+  }
+}
