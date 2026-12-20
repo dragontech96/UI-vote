@@ -64,11 +64,22 @@ export const EVAL_PAGES                                                       = 
   { id: '@compare-b', label: 'A/B 對照 Compare (A/B)', path: 'prototypes/compare.html' },
 ];
 
-/** Semantic twins used when the target style has no page with the same id (before falling back to its index). */
+/**
+ * The closest counterpart when the target style has no page with the same id, so a style change keeps you on the
+ * same kind of page (owner 2026-12-21: never reset to the index). The index is only a last resort.
+ */
 export const FALLBACK_TWINS                                                             = {
+  // Hybrid B only → A / B
   split: { a: 'samples/monitor.html', b: 'prototypes/monitor.html' },
-  '@compare-hb': { b: 'prototypes/compare.html', hb: 'hybrid-b/compare.html' },
-  '@compare-b': { b: 'prototypes/compare.html', hb: 'hybrid-b/compare.html' },
+  futures: { a: 'samples/chart.html', b: 'prototypes/chart.html' },
+  chain: { a: 'samples/screener.html', b: 'prototypes/screener.html' },
+  // A / B only → Hybrid B
+  chart: { hb: 'hybrid-b/futures.html' },
+  palette: { hb: 'hybrid-b/monitor.html' },
+  layouts: { hb: 'hybrid-b/split.html' },
+  // Compare pages: Style A has none, so it opens the A/B compare
+  '@compare-hb': { a: 'prototypes/compare.html', b: 'prototypes/compare.html', hb: 'hybrid-b/compare.html' },
+  '@compare-b': { a: 'prototypes/compare.html', b: 'prototypes/compare.html', hb: 'hybrid-b/compare.html' },
 };
 
                              
